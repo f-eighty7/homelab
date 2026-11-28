@@ -1,0 +1,9 @@
+vault.home.arpa {
+	tls internal
+	reverse_proxy vaultwarden:80
+}
+dockhand.home.arpa {
+	tls internal
+	reverse_proxy dockhand:3000
+}
+
