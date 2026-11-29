@@ -4,7 +4,7 @@ services:
     container_name: adguardhome
     restart: unless-stopped
     ports:
-      - "192.168.50.10:53"
+      - "192.168.50.10:53:53"
     volumes:
       - /home/ak/homelab-data/adguard/work:/opt/adguardhome/work
       - /home/ak/homelab-data/adguard/conf:/opt/adguardhome/conf
