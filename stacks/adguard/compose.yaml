@@ -1,0 +1,16 @@
+services:
+  adguard:
+    image: adguard/adguardhome:v1.0.0
+    container_name: adguardhome
+    restart: unless-stopped
+    ports:
+      - "192.168.50.10:53"
+    volumes:
+      - /home/ak/homelab-data/adguard/work:/opt/adguardhome/work
+      - /home/ak/homelab-data/adguard/conf:/opt/adguardhome/conf
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
