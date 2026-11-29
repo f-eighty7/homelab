@@ -8,7 +8,7 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
 
 - **Caddy** (`caddy:2.11-alpine`) — Reverse proxy with local HTTPS (`tls internal`) for `*.home.arpa`
 - **Dockhand** (`fnsys/dockhand:v1.0.60`) — Container management & GitOps (`https://dockhand.home.arpa`)
-- **Vaultwarden** (`vaultwarden/server:latest`) — Self-hosted password manager (`https://vault.home.arpa`, deployed via Dockhand GitOps)
+- **Vaultwarden** (`vaultwarden/server:1.37.5-alpine`) — Self-hosted password manager (`https://vault.home.arpa`, deployed via Dockhand GitOps)
 - **AdGuard Home** (`adguard/adguardhome:v1.0.0`) — Network-wide DNS ad/tracking blocking & `*.home.arpa` DNS rewrites (`https://adguard.home.arpa`, `192.168.50.10:53` TCP/UDP, deployed via Dockhand GitOps)
 
 ## Networking & Backups
