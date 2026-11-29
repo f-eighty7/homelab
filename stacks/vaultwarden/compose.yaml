@@ -7,7 +7,7 @@ services:
       DOMAIN: "https://vaultwarden.home.arpa"
       SINGUPS_ALLOWED: "false"
     volumes:
-      - ./vw-data/:/data/
+      - /homelab-data/vaultwarden:/data/
     networks:
       - proxy
 
