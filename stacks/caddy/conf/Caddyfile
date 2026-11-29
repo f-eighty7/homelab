@@ -6,4 +6,7 @@ dockhand.home.arpa {
 	tls internal
 	reverse_proxy dockhand:3000
 }
-
+adguard.home.arpa {
+	tls internal
+	reverse_proxy adguard:3000
+}
