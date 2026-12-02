@@ -9,7 +9,16 @@ services:
       - /home/ak/homelab-data/prometheus:/prometheus
     networks:
       - proxy
-
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:v1.13.1
+    container_name: node_exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - '--path.rootfs=/host'
+    volumes:
+      - '/:/host:ro,rslave'
 networks:
   proxy:
     external: true
