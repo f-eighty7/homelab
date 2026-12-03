@@ -23,6 +23,7 @@ services:
       - '--path.rootfs=/host'
     volumes:
       - '/:/host:ro,rslave'
+
   cadvisor:
     image: ghcr.io/google/cadvisor:v0.61.1
     container_name: cadvisor
@@ -37,6 +38,16 @@ services:
       - '/var/lib/docker/:/var/lib/docker:ro'
     networks:
       - proxy
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    container_name: grafana
+    restart: unless-stopped
+    volumes:
+      - 'grafana_storage:/var/lib/grafana'
+    networks:
+      - proxy
+
 networks:
   proxy:
     external: true
