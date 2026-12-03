@@ -44,7 +44,7 @@ services:
     container_name: grafana
     restart: unless-stopped
     volumes:
-      - 'grafana_storage:/var/lib/grafana'
+      - /home/ak/homelab-data/grafana:/var/lib/grafana
     networks:
       - proxy
 
