@@ -42,6 +42,7 @@ services:
   grafana:
     image: grafana/grafana:13.3.2
     container_name: grafana
+    user: "1000:1000"
     restart: unless-stopped
     volumes:
       - /home/ak/homelab-data/grafana:/var/lib/grafana
