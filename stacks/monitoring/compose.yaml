@@ -4,6 +4,10 @@ services:
     container_name: prometheus
     user: "1000:1000"
     restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - /home/ak/homelab-data/prometheus:/prometheus
@@ -19,6 +23,20 @@ services:
       - '--path.rootfs=/host'
     volumes:
       - '/:/host:ro,rslave'
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.61.1
+    container_name: cadvisor
+    restart: unless-stopped
+    pid: host
+    privileged: true
+    volumes:
+      - '/:/rootfs:ro'
+      - '/var/run:/var/run:ro'
+      - '/sys:/sys:ro'
+      - '/dev:/dev:ro'
+      - '/var/lib/docker/:/var/lib/docker:ro'
+    networks:
+      - proxy
 networks:
   proxy:
     external: true
