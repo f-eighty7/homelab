@@ -10,3 +10,15 @@ adguard.home.arpa {
 	tls internal
 	reverse_proxy adguard:80
 }
+prometheus.home.arpa {
+	tls internal
+	reverse_proxy prometheus:9090
+}
+cadvisor.home.arpa {
+	tls internal
+	reverse_proxy cadvisor:8080
+}
+grafan.home.arpa {
+	tls internal
+	reverse_proxy grafana:3000
+}
