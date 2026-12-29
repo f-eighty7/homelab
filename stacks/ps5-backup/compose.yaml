@@ -1,0 +1,16 @@
+services:
+  ftp:
+    image: garethflowers/ftp-server:0.10.0
+    container_name: ps5_ftp
+    restart: unless-stopped
+    environment:
+      FTP_USER: ps5_saves
+      FTP_PASS: ${FTP_PASS:?FTP_PASS must be set}
+      PUBLIC_IP: 192.168.50.10
+      UID: "1000"
+      GID: "1000"
+    ports:
+      - "21:21/tcp"
+      - "40000-40009:40000-40009/tcp"
+    volumes:
+      - /home/ak/homelab-data/ps5-saves:/home/ps5_saves
