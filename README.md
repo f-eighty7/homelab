@@ -15,10 +15,11 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
   - **Node Exporter** (`quay.io/prometheus/node-exporter:v1.13.1`) — Host CPU, memory, disk & WiFi metrics (`network_mode: host`, port `9100`)
   - **cAdvisor** (`ghcr.io/google/cadvisor:v0.61.1`) — Per-container CPU, memory & network metrics
   - **Grafana** (`grafana/grafana:13.3.2`) — Real-time dashboards (`https://grafana.home.arpa`, dashboards `1860` & `14282`)
+- **PS5 Save Backup** (`garethflowers/ftp-server:0.10.0`) — Passive plain FTP server (`192.168.50.10:21`, passive ports `40000-40009/tcp`) for [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) (deployed via Dockhand GitOps)
 
 ## Networking & Backups
 
-- **DNS:** Asus RT-AX88U router DHCP distributes `192.168.50.10` as the LAN DNS server; AdGuard Home rewrites `*.home.arpa` to `192.168.50.10`.
+- **DNS:** Asus RT-AX88U router DHCP distributes `192.168.50.10` as the LAN DNS server; AdGuard Home rewrites `*.home.arpa` to `192.168.50.10`. See [docs/dns-rewrites-vpn.md](docs/dns-rewrites-vpn.md) for how `*.home.arpa` behaves with Mullvad VPN and Tailscale.
 - **Firewall (UFW):** Active on Ubuntu (`OpenSSH` allowed; host port `9100/tcp` for `node_exporter` restricted to the Docker `proxy` subnet `172.19.0.0/16`).
 - **Remote Access (Tailscale):** Runs on the Ubuntu host as a **Subnet Router** (`192.168.50.0/24`) with `192.168.50.10` set as the Tailscale global DNS (*Override DNS servers*), giving remote devices access to `*.home.arpa` services and AdGuard DNS without router port forwarding.
 - **TLS Trust:** Caddy's internal root CA (`root.crt`) is installed on client devices (Windows Trusted Root & Android CA store) for Bitwarden browser extension and mobile app access.
@@ -27,6 +28,8 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
 ## Repository Structure
 
 ```text
+├── docs/
+│   └── dns-rewrites-vpn.md    # How *.home.arpa DNS rewrites work with Mullvad/Tailscale
 ├── scripts/
 │   └── backup-vaultwarden.sh  # Nightly encrypted Vaultwarden backup
 └── stacks/
@@ -34,6 +37,7 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
     ├── caddy/                 # Reverse proxy & Caddyfile
     ├── dockhand/              # Docker UI (local CLI-managed stack)
     ├── monitoring/            # Prometheus, Node Exporter, cAdvisor & Grafana (Dockhand GitOps)
+    ├── ps5-backup/            # vsftpd FTP server for PS5 Garlic SaveMgr (Dockhand GitOps)
     └── vaultwarden/           # Password vault (Dockhand GitOps)
 ```
 
