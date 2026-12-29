@@ -4,7 +4,7 @@ Personal homelab running on a **Samsung Galaxy Book2 Pro** (Intel i7, 16 GB RAM)
 
 ## Current Stack
 
-All services run on Docker Engine + Docker Compose behind Caddy on a shared external `proxy` network:
+Most services run on Docker Engine + Docker Compose behind Caddy on a shared external `proxy` network:
 
 - **Caddy** (`caddy:2.11-alpine`) — Reverse proxy with local HTTPS (`tls internal`) for `*.home.arpa`
 - **Dockhand** (`fnsys/dockhand:v1.0.60`) — Container management & GitOps (`https://dockhand.home.arpa`)
@@ -15,7 +15,7 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
   - **Node Exporter** (`quay.io/prometheus/node-exporter:v1.13.1`) — Host CPU, memory, disk & WiFi metrics (`network_mode: host`, port `9100`)
   - **cAdvisor** (`ghcr.io/google/cadvisor:v0.61.1`) — Per-container CPU, memory & network metrics
   - **Grafana** (`grafana/grafana:13.3.2`) — Real-time dashboards (`https://grafana.home.arpa`, dashboards `1860` & `14282`)
-- **PS5 Save Backup** (`garethflowers/ftp-server:0.10.0`) — Passive plain FTP server (`192.168.50.10:21`, passive ports `40000-40009/tcp`) for [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) (deployed via Dockhand GitOps)
+- **PS5 Save Backup** (`garethflowers/ftp-server:0.10.0`) — LAN-only passive plain FTP server (`192.168.50.10:21`, passive ports `40000-40009/tcp`, `FTP_PASS` stored as a Dockhand secret) for [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), saving encrypted ZIP archives to `/home/ak/homelab-data/ps5-saves` (deployed via Dockhand GitOps; do not port-forward)
 
 ## Networking & Backups
 
@@ -23,7 +23,9 @@ All services run on Docker Engine + Docker Compose behind Caddy on a shared exte
 - **Firewall (UFW):** Active on Ubuntu (`OpenSSH` allowed; host port `9100/tcp` for `node_exporter` restricted to the Docker `proxy` subnet `172.19.0.0/16`).
 - **Remote Access (Tailscale):** Runs on the Ubuntu host as a **Subnet Router** (`192.168.50.0/24`) with `192.168.50.10` set as the Tailscale global DNS (*Override DNS servers*), giving remote devices access to `*.home.arpa` services and AdGuard DNS without router port forwarding.
 - **TLS Trust:** Caddy's internal root CA (`root.crt`) is installed on client devices (Windows Trusted Root & Android CA store) for Bitwarden browser extension and mobile app access.
-- **Backups:** Nightly cron job (`0 3 * * *`) runs `scripts/backup-vaultwarden.sh`, encrypting Vaultwarden data with GPG (AES-256) and uploading to Google Drive via `rclone` (`v1.76.0`).
+- **Backups:**
+  - **Vaultwarden:** Nightly cron job (`0 3 * * *`) runs `scripts/backup-vaultwarden.sh`, encrypting Vaultwarden data with GPG (AES-256) and uploading to Google Drive via `rclone` (`v1.76.0`).
+  - **PS5 Saves:** Nightly cron job (`30 3 * * *` UTC) runs `rclone copy /home/ak/homelab-data/ps5-saves remote:ps5-saves --exclude "*.tmp"` (preserving Drive copies) and removes local `.zip` files older than 30 days only after a successful upload (`&& find ... -mtime +30 -print -delete`).
 
 ## Repository Structure
 
